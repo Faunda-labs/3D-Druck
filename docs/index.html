@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schichtwerk – Regal ohne Bohren</title>
-<meta name="description" content="Schichtwerk: bohrfreie Heizkörperregal-Halter aus hitzebeständigem ASA, entworfen und gedruckt in Deutschland.">
+<title>Schichtwerk – Regal ohne Bohren, Schubladeneinsätze und 3D-Druck nach Maß</title>
+<meta name="description" content="Schichtwerk: bohrfreie Heizkörperregal-Halter aus ASA, Schubladeneinsätze nach Maß, Druck eigener Dateien und Anfertigungen nach Maß. Entworfen und gedruckt in Deutschland.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -124,6 +124,26 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
 .shot{position:relative}
 .ai.br.hero-ai{right:18px;bottom:18px}
 @media(max-width:700px){.ai.br.hero-ai{top:14px;bottom:auto;right:14px}}
+
+/* Produkt 2 + Service */
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--oak);margin:0 0 10px}
+.calc{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin-top:22px}
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.calc label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.calc input,.calc select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 16px/1 inherit;padding:0 12px;width:100%}
+.calc-out{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:4px;font-size:15px;color:var(--soft)}
+.calc-out strong{font-size:32px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+.calc .btn{width:100%;margin-top:18px}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.thumbs img{border-radius:12px;background:var(--paper);aspect-ratio:7/5;object-fit:cover;width:100%}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:36px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.card h3{margin-bottom:10px}
+.card ul{margin:12px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.card li{margin:4px 0}
+.wide-shot{position:relative;border-radius:18px;overflow:hidden;margin-top:32px}
+.wide-shot img{width:100%;aspect-ratio:21/9;object-fit:cover}
+@media(max-width:860px){.svc,.calc-grid{grid-template-columns:1fr}.wide-shot img{aspect-ratio:3/2}}
 </style>
 </head>
 <body>
@@ -135,7 +155,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
       Schichtwerk
     </a>
     <nav aria-label="Hauptnavigation">
-      <a href="#produkt">Produkt</a><a href="#so-gehts">So geht's</a><a href="#material">Material</a><a href="#ueber-uns">Über uns</a><a href="#faq">FAQ</a>
+      <a href="#produkt">Heizkörper-Regal</a><a href="#schublade">Schubladeneinsatz</a><a href="#service">Eigene Teile</a><a href="#ueber-uns">Über uns</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn" href="#produkt">Jetzt ansehen</a>
   </div>
@@ -252,12 +272,91 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
     </div>
   </section>
 
+  <section class="band" id="schublade">
+    <div class="wrap prod">
+      <div>
+        <div class="shot"><img src="img/schublade.jpg" alt="Offene Holzschublade mit grauem Rastergitter und weißen und grauen Boxen voller Stifte, Kabel und Büroklammern" loading="lazy"><span class="ai br" role="note"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#9a6a33" d="M6 0c.4 2.9 2.1 4.6 6 6-3.9 1.4-5.6 3.1-6 6-.4-2.9-2.1-4.6-6-6 3.9-1.4 5.6-3.1 6-6z"/></svg>KI-Visualisierung</span></div>
+        <div class="thumbs">
+          <img src="img/cad/schublade_iso.png" alt="CAD-Modell: Grundplatte mit 3 × 3 Feldern und eine Box über zwei Felder" loading="lazy">
+          <div class="card" style="padding:18px"><b>Raster 42 mm</b><p class="small" style="margin:6px 0 0">Kompatibel mit dem offenen Gridfinity-Standard. Boxen lassen sich jederzeit umstecken und nachkaufen.</p></div>
+        </div>
+        <p class="small caption">Oben: KI-Visualisierung auf Basis unseres CAD-Modells. Unten links: Ansicht direkt aus dem CAD-Modell.</p>
+      </div>
+      <div class="buy">
+        <p class="eyebrow">Neu · nach Maß</p>
+        <h2>Schubladeneinsatz, passend für deine Schublade</h2>
+        <p class="lead">Du gibst das Innenmaß deiner Schublade an, wir drucken das Raster genau passend dazu, in Kacheln, die du einfach einlegst. Darauf steckst du Boxen in der Größe, die du brauchst.</p>
+        <div class="calc" id="sb-calc">
+          <div class="calc-grid">
+            <label>Innenbreite (mm)<input id="sb-b" type="number" inputmode="numeric" min="60" max="1200" value="330"></label>
+            <label>Innentiefe (mm)<input id="sb-t" type="number" inputmode="numeric" min="60" max="1200" value="500"></label>
+            <label>Boxen 1 × 1 (2,50 €)<input id="sb-b1" type="number" inputmode="numeric" min="0" max="99" value="0"></label>
+            <label>Boxen 2 × 1 (4,50 €)<input id="sb-b2" type="number" inputmode="numeric" min="0" max="99" value="0"></label>
+            <label>Boxen 2 × 2 (6,90 €)<input id="sb-b4" type="number" inputmode="numeric" min="0" max="99" value="0"></label>
+            <label>Farbe<select id="sb-f"><option>Grau</option><option>Weiß</option><option>Schwarz</option></select></label>
+          </div>
+          <div class="calc-out" aria-live="polite">
+            <span id="sb-info">7 × 11 Felder</span>
+            <strong id="sb-preis">26,15 €</strong>
+            <span>inkl. Versand innerhalb Deutschlands</span>
+          </div>
+          <a class="btn" id="sb-send" href="#">Anfrage mit diesen Maßen senden</a>
+        </div>
+        <ul class="trust">
+          <li>Grundplatte: 6,90 € + 0,25 € je Feld</li>
+          <li>Boxen 42 mm hoch, Wand 1,2 mm, aus mattem PLA</li>
+          <li>Wir schicken dir vor dem Druck die Aufteilung zur Freigabe</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band how" id="service">
+    <div class="wrap">
+      <p class="eyebrow">Für eigene Ideen</p>
+      <h2>Wir drucken deine Teile, oder konstruieren sie für dich.</h2>
+      <div class="wide-shot"><img src="img/werkstatt.jpg" alt="Arbeitstisch mit geschlossenem 3D-Drucker, Messschieber und Bemaßungsskizze" loading="lazy"><span class="ai br" role="note"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#9a6a33" d="M6 0c.4 2.9 2.1 4.6 6 6-3.9 1.4-5.6 3.1-6 6-.4-2.9-2.1-4.6-6-6 3.9-1.4 5.6-3.1 6-6z"/></svg>KI-Visualisierung</span></div>
+      <div class="svc">
+        <div class="card" id="druckservice">
+          <h3>Eigene Datei drucken</h3>
+          <p class="small" style="margin:0">Du hast eine STL- oder 3MF-Datei? Wir prüfen sie, drucken sie auf unserem Bambu-Lab-Drucker und schicken sie dir zu.</p>
+          <div class="calc" style="margin-top:16px">
+            <div class="calc-grid">
+              <label>Material<select id="ds-m"><option value="0.09">PLA (Innenraum)</option><option value="0.10">PETG (robust)</option><option value="0.12">ASA (Hitze, UV, außen)</option></select></label>
+              <label>Gewicht laut Slicer (g)<input id="ds-g" type="number" inputmode="numeric" min="1" max="2000" value="50"></label>
+              <label>Druckzeit (Stunden)<input id="ds-h" type="number" inputmode="decimal" min="0.1" max="100" step="0.5" value="3"></label>
+              <label>Stückzahl<input id="ds-n" type="number" inputmode="numeric" min="1" max="200" value="1"></label>
+            </div>
+            <div class="calc-out" aria-live="polite"><span>Richtpreis</span><strong id="ds-preis">10,70 €</strong><span id="ds-info">inkl. Versand · verbindliches Angebot nach Prüfung der Datei</span></div>
+            <a class="btn" id="ds-send" href="#">Datei anfragen</a>
+          </div>
+          <ul>
+            <li>3,50 € Einrichtung + Material je Gramm + 0,90 € je Druckstunde, mindestens 9,90 €</li>
+            <li>Gewicht und Zeit zeigt dein Slicer; ohne Angabe schätzen wir für dich</li>
+            <li>Nur Dateien, an denen du die Rechte hast, keine Waffen oder geschützten Figuren</li>
+          </ul>
+        </div>
+        <div class="card" id="nach-mass">
+          <h3>Anfertigung nach Maß</h3>
+          <p class="small" style="margin:0">Ein Ersatzteil, ein Halter, eine Abdeckung, die es nirgends gibt: Du schickst Foto, Skizze und Maße, wir konstruieren das Teil in CAD.</p>
+          <ol class="steps" style="margin-top:22px;gap:18px">
+            <li><div><h3 style="font-size:17px">Foto, Skizze, Maße schicken</h3><p>Am besten mit Messschieber gemessen, dazu wofür das Teil gedacht ist.</p></div></li>
+            <li><div><h3 style="font-size:17px">Angebot und CAD-Vorschau</h3><p>Konstruktion ab 15 € plus Druck. Du siehst das Modell, bevor gedruckt wird.</p></div></li>
+            <li><div><h3 style="font-size:17px">Freigabe, Druck, Versand</h3><p>Nach deiner Freigabe drucken wir und schicken das Teil zu.</p></div></li>
+          </ol>
+          <a class="btn ghost" id="nm-send" href="#" style="width:100%;margin-top:22px">Teil nach Maß anfragen</a>
+          <p class="small" style="margin:14px 0 0">Die Maße liefert der Kunde. Anfertigungen nach Kundenmaß sind vom Widerrufsrecht ausgenommen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="ueber-uns" style="padding-top:0">
     <div class="wrap about">
       <div class="mono" aria-hidden="true"><span>D<em>&amp;</em>M</span></div>
       <div>
         <h2>Zwei Freunde, ein Drucker, viele kleine Lösungen.</h2>
-        <p class="lead" style="margin-top:16px">Wir sind David und Mostafa. Wir entwerfen kleine Teile für Alltagsprobleme, für die es im Handel nichts Passendes gibt, und drucken sie selbst auf Bestellung.</p>
+        <p class="lead" style="margin-top:16px">Wir sind David und Mostafa. Wir entwerfen Teile für Alltagsprobleme, für die es im Handel nichts Passendes gibt, und drucken sie selbst auf Bestellung, auch nach deinen Maßen.</p>
         <p>Jedes Teil konstruieren wir selbst in CAD, testen es zu Hause und verbessern es, bis es sitzt. Wenn dir ein Teil fehlt, schreib uns. Vielleicht wird es unser nächstes Produkt.</p>
       </div>
     </div>
@@ -273,6 +372,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
         <details><summary>Wo setze ich die Halter hin?</summary><p>Am besten jeweils etwa 10 bis 15 cm von den Enden des Bretts entfernt, nicht direkt über einer Wandkonsole des Heizkörpers. Bei langen Brettern ab etwa 90 cm empfehlen wir drei Halter.</p></details>
         <details><summary>Wie tief darf das Brett sein?</summary><p>Das Brett sollte nur wenig über die Vorderkante des Heizkörpers ragen, damit nichts nach vorne kippt: Typ 11 bis 7,5 cm, Typ 21 bis 9 cm, Typ 22 bis 12 cm, Typ 33 bis 19 cm Tiefe. Leg das Brett hinten an den Anschlag und stell Schweres eher nach hinten.</p></details>
         <details><summary>Wofür ist die kleine Kante hinten?</summary><p>Der Anschlag hält das Brett an seinem Platz, damit es nicht zur Wand rutscht. So bleibt hinten ein Spalt für die warme Luft, und das Brett steht immer genau über dem Heizkörper. Hinter einem Brett ab 10 mm Stärke ist die Kante nicht zu sehen.</p></details>
+        <details><summary>Passt der Schubladeneinsatz in jede Schublade?</summary><p>In fast jede ab etwa 6 × 6 cm Innenmaß. Wir rechnen aus deinem Innenmaß die größtmögliche Zahl an 42-mm-Feldern, ringsum bleibt etwas Luft. Große Schubladen bekommen mehrere Kacheln, die nebeneinander eingelegt werden.</p></details>
+        <details><summary>Welche Dateien kann ich zum Drucken schicken?</summary><p>STL, 3MF oder STEP. Die Teile dürfen bis 25 × 25 × 25 cm groß sein, größere teilen wir auf. Wir prüfen jede Datei vor dem Druck und melden uns, wenn etwas nicht druckbar ist.</p></details>
+        <details><summary>Kann ich Anfertigungen nach Maß zurückgeben?</summary><p>Teile, die nach deinen Maßen oder Dateien gefertigt werden, sind vom Widerrufsrecht ausgenommen. Deshalb bekommst du vor dem Druck eine CAD-Vorschau zur Freigabe.</p></details>
         <details><summary>Ist das Brett dabei?</summary><p>Nein, nur die Halter. So kannst du Holz und Länge frei wählen, passend zu deinem Heizkörper.</p></details>
         <details><summary>Wie bestelle ich?</summary><p>Bestellungen laufen über unseren Etsy-Shop. Dort zahlst du sicher und bekommst eine Versandbestätigung.</p></details>
       </div>
@@ -309,6 +411,34 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
     });
   });
   render();
+}
+
+{
+  const MAIL = "d.fegelein@gmx.de";
+  const G = 42, eur = n => n.toFixed(2).replace(".", ",") + " €";
+  const v = id => Math.max(0, parseFloat(document.getElementById(id).value.replace(",", ".")) || 0);
+  const mailto = (subj, body) => "mailto:" + MAIL + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+  const sb = () => {
+    const b = v("sb-b"), t = v("sb-t"), nx = Math.floor((b - 2) / G), ny = Math.floor((t - 2) / G);
+    const felder = Math.max(0, nx) * Math.max(0, ny), b1 = v("sb-b1"), b2 = v("sb-b2"), b4 = v("sb-b4");
+    const boxen = b1 + b2 + b4;
+    const preis = felder ? 6.90 + 0.25 * felder + 2.50 * b1 + 4.50 * b2 + 6.90 * b4 + (boxen ? 2.50 : 0) : 0;
+    const kacheln = Math.ceil(nx / 5) * Math.ceil(ny / 5);
+    document.getElementById("sb-info").textContent = felder ? nx + " × " + ny + " Felder · " + kacheln + (kacheln === 1 ? " Kachel" : " Kacheln") + " · Rest " + Math.round(b - nx * G) + " × " + Math.round(t - ny * G) + " mm" : "Bitte Innenmaß ab 44 mm angeben";
+    document.getElementById("sb-preis").textContent = eur(preis);
+    document.getElementById("sb-send").href = mailto("Anfrage Schubladeneinsatz", "Hallo,\n\nich möchte einen Schubladeneinsatz:\nInnenmaß: " + b + " × " + t + " mm (" + nx + " × " + ny + " Felder)\nBoxen 1×1: " + b1 + " · 2×1: " + b2 + " · 2×2: " + b4 + "\nFarbe: " + document.getElementById("sb-f").value + "\nRichtpreis: " + eur(preis) + "\n\nName und Lieferadresse:\n");
+  };
+  const ds = () => {
+    const rate = parseFloat(document.getElementById("ds-m").value), g = v("ds-g"), h = v("ds-h"), n = Math.max(1, v("ds-n"));
+    const preis = Math.max(9.90, 3.50 + n * (g * rate + h * 0.90));
+    document.getElementById("ds-preis").textContent = eur(preis);
+    const mat = document.getElementById("ds-m").selectedOptions[0].text.split(" ")[0];
+    document.getElementById("ds-send").href = mailto("Druckanfrage eigene Datei", "Hallo,\n\nbitte druckt diese Datei (im Anhang):\nMaterial: " + mat + "\nGewicht: " + g + " g · Druckzeit: " + h + " h · Stückzahl: " + n + "\nRichtpreis: " + eur(preis) + "\nFarbe:\n\nName und Lieferadresse:\n");
+  };
+  document.getElementById("nm-send").href = mailto("Anfrage Anfertigung nach Maß", "Hallo,\n\nich brauche ein Teil nach Maß.\nWofür: \nMaße (mm): \nMaterial/Farbe (falls bekannt): \nStückzahl: \n\nFotos und Skizze hänge ich an.\n");
+  ["sb-b","sb-t","sb-b1","sb-b2","sb-b4","sb-f"].forEach(id => document.getElementById(id).addEventListener("input", sb));
+  ["ds-m","ds-g","ds-h","ds-n"].forEach(id => document.getElementById(id).addEventListener("input", ds));
+  sb(); ds();
 }
 </script>
 </body>

@@ -172,8 +172,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
         <div class="opt">
           <div class="opt-label" id="l-farbe">Farbe</div>
           <div class="chips" role="group" aria-labelledby="l-farbe" data-opt="farbe">
-            <button class="chip" type="button" aria-pressed="true" data-v="Weiß"><span class="dot" style="background:#f2f1ed"></span>Weiß</button>
-            <button class="chip" type="button" aria-pressed="false" data-v="Schwarz"><span class="dot" style="background:#1e1e1d"></span>Schwarz</button>
+            <button class="chip" type="button" aria-pressed="false" data-v="Weiß"><span class="dot" style="background:#f2f1ed"></span>Weiß</button>
+            <button class="chip" type="button" aria-pressed="true" data-v="Schwarz"><span class="dot" style="background:#1e1e1d"></span>Schwarz</button>
           </div>
         </div>
         <div class="opt">
@@ -195,7 +195,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
         </div>
 
         <a class="btn" id="buy" href="https://www.etsy.com/de/" rel="noopener">Auf Etsy bestellen</a>
-        <p class="small" id="sel" style="margin-top:10px">Auswahl: Weiß · Typ 22 · 1 Brett</p>
+        <p class="small" id="sel" style="margin-top:10px">Auswahl: Schwarz · Typ 22 · 1 Brett</p>
         <ul class="trust">
           <li>Versand innerhalb Deutschlands in 2–4 Werktagen</li>
           <li>Tiefe unklar? Einfach von der Front bis zur Rückseite messen, oder schick uns ein Foto</li>
@@ -288,7 +288,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
 <script>
 {
   const prices = {"1": 23.90, "2": 42.90, "3": 59.90};
-  const state = {farbe: "Weiß", brett: "Typ 22", menge: "1"};
+  const state = {farbe: "Schwarz", brett: "Typ 22", menge: "1"};
   const fmt = n => n.toFixed(2).replace(".", ",") + " €";
   const priceEl = document.getElementById("price");
   const selEl = document.getElementById("sel");

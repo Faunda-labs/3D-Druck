@@ -12,3 +12,8 @@ Website (Arbeitsname **Schichtwerk**) für unser 3D-Druck-Business.
 - Markenname final festlegen
 
 Geschäftsplanung und Kalkulation liegen bewusst nicht hier (Repo ist öffentlich), sondern im Google Drive.
+
+## Deployment
+- Jetzt: GitHub Pages aus `main` / `docs` → https://faunda-labs.github.io/3D-Druck/
+- Später IONOS Deploy Now: Repo verbinden, Projekttyp „Statische Website“, kein Build-Befehl, Ausgabeordner `docs`. Alle Pfade sind relativ, die Seite läuft ohne Änderung unter eigener Domain.
+- Bilder: `docs/img/cad/` = direkt aus Fusion, `docs/img/*.jpg` = KI-Visualisierungen auf Basis der Fusion-Bilder (immer mit Label „KI-Visualisierung“).

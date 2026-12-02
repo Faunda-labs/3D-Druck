@@ -134,6 +134,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
 .calc-out{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:4px;font-size:15px;color:var(--soft)}
 .calc-out strong{font-size:32px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
 .calc .btn{width:100%;margin-top:18px}
+.calc textarea{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 16px/1.4 inherit;padding:10px 12px;width:100%;resize:vertical;font-family:inherit}
 .drop{display:grid;gap:4px;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:22px 14px;cursor:pointer;font-size:15px;color:var(--soft)}
 .drop strong{color:var(--ink);font-size:16px}
 .drop.over{border-color:var(--ink)}
@@ -389,15 +390,27 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
           </ul>
         </div>
         <div class="card" id="nach-mass">
-          <h3>Anfertigung nach Maß</h3>
-          <p class="small" style="margin:0">Ein Ersatzteil, ein Halter, eine Abdeckung, die es nirgends gibt: Du schickst Foto, Skizze und Maße, wir konstruieren das Teil in CAD.</p>
+          <h3>Du hast eine Idee? Wir bauen sie.</h3>
+          <p class="small" style="margin:0">Ein Halter, ein Ersatzteil, eine Einlage, eine Abdeckung, die es nirgends gibt: Beschreibe, was du brauchst. Du musst nichts zeichnen können. Wir konstruieren das Teil, du siehst den Entwurf, und erst nach deiner Freigabe drucken wir.</p>
           <ol class="steps" style="margin-top:22px;gap:18px">
-            <li><div><h3 style="font-size:17px">Foto, Skizze, Maße schicken</h3><p>Am besten mit Messschieber gemessen, dazu wofür das Teil gedacht ist.</p></div></li>
-            <li><div><h3 style="font-size:17px">Angebot und CAD-Vorschau</h3><p>Wir schätzen den Aufwand und nennen dir einen Festpreis, bevor wir anfangen. Du siehst das Modell, bevor gedruckt wird.</p></div></li>
-            <li><div><h3 style="font-size:17px">Freigabe, Druck, Versand</h3><p>Nach deiner Freigabe drucken wir und schicken das Teil zu.</p></div></li>
+            <li><div><h3 style="font-size:17px">Beschreiben</h3><p>Was soll das Teil tun, wo sitzt es, welche Maße gibt es? Fotos und Skizzen helfen am meisten, auch mit Bleistift auf Papier.</p></div></li>
+            <li><div><h3 style="font-size:17px">Entwurf ansehen</h3><p>Du bekommst Bilder des Entwurfs und einen Festpreis, vor dem Start. Änderungen besprechen wir, bis es passt.</p></div></li>
+            <li><div><h3 style="font-size:17px">Freigabe, Druck, Versand</h3><p>Nach deiner Freigabe drucken wir das Teil und schicken es dir. Bei Bedarf schicken wir vorab Fotos vom gedruckten Muster.</p></div></li>
           </ol>
-          <a class="btn ghost" id="nm-send" href="#" style="width:100%;margin-top:22px">Teil nach Maß anfragen</a>
-          <p class="small" style="margin:14px 0 0">Die Maße liefert der Kunde. Anfertigungen nach Kundenmaß sind vom Widerrufsrecht ausgenommen.</p>
+          <div class="calc" style="margin-top:22px">
+            <div class="calc-grid">
+              <label style="grid-column:1/-1">Was soll das Teil tun?<textarea id="nm-was" rows="3" placeholder="z. B. Halterung für meinen Akkuschrauber an der Werkbank"></textarea></label>
+              <label style="grid-column:1/-1">Wo wird es befestigt oder abgestellt?<textarea id="nm-wo" rows="2" placeholder="z. B. Klemmt an der Tischkante, 28 mm dick"></textarea></label>
+              <label style="grid-column:1/-1">Maße in mm (was du hast)<textarea id="nm-mass" rows="2" placeholder="z. B. Werkzeug 210 × 80 × 60 mm, Öffnung 90 mm"></textarea></label>
+              <label>Belastung<select id="nm-last"><option>Leicht (unter 1 kg)</option><option>Mittel (1 bis 5 kg)</option><option>Schwer (über 5 kg)</option><option>Weiß ich nicht</option></select></label>
+              <label>Umgebung<select id="nm-umg"><option>Innenraum</option><option>Außen (Sonne, Regen)</option><option>Wärme, z. B. Heizkörper oder Auto</option><option>Feucht, z. B. Bad</option></select></label>
+              <label>Farbe<input id="nm-f" type="text" placeholder="z. B. Schwarz"></label>
+              <label>Stückzahl<input id="nm-n" type="number" inputmode="numeric" min="1" max="200" value="1"></label>
+            </div>
+            <a class="btn" id="nm-send" href="#">Anfrage per Mail vorbereiten</a>
+            <p class="small" style="margin:10px 0 0">Die Mail öffnet sich mit deinen Angaben. Fotos und Skizzen hängst du dort an.</p>
+          </div>
+          <p class="small" style="margin:14px 0 0">Den Festpreis nennen wir dir vor dem Start. Die Maße liefert der Kunde. Anfertigungen nach Kundenmaß sind vom Widerrufsrecht ausgenommen.</p>
         </div>
       </div>
     </div>
@@ -528,7 +541,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
   ["dragover", "dragenter"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("over"); }));
   ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("over"); }));
   dz.addEventListener("drop", e => loadFile(e.dataTransfer.files[0]));
-  document.getElementById("nm-send").href = mailto("Anfrage Anfertigung nach Maß", "Hallo,\n\nich brauche ein Teil nach Maß.\nWofür: \nMaße (mm): \nMaterial/Farbe (falls bekannt): \nStückzahl: \n\nFotos und Skizze hänge ich an.\n");
+  const nm = () => {
+    const t = id => document.getElementById(id).value.trim();
+    const f = (l, x) => l + ": " + (x || "(noch offen)") + "\n";
+    const body = "Hallo,\n\nich brauche ein Teil nach Maß.\n\n" + f("Was soll das Teil tun", t("nm-was")) + f("Wo wird es befestigt oder abgestellt", t("nm-wo")) + f("Maße (mm)", t("nm-mass")) + f("Belastung", t("nm-last")) + f("Umgebung", t("nm-umg")) + f("Farbe", t("nm-f")) + "Stückzahl: " + Math.max(1, Math.floor(parseFloat(t("nm-n")) || 1)) + "\n\nFotos und Skizzen hänge ich an (bitte anhängen!).\n\nName und Lieferadresse:\n";
+    document.getElementById("nm-send").href = mailto("Anfrage Teil nach Maß", body);
+  };
+  ["nm-was","nm-wo","nm-mass","nm-last","nm-umg","nm-f","nm-n"].forEach(id => document.getElementById(id).addEventListener("input", nm));
+  nm();
   const es = {d: "54 mm", f: "Schwarz"};
   const esUpd = () => { document.getElementById("es-send").href = mailto("Anfrage Espresso-Station", "Hallo,\n\nich möchte eine Espresso-Station:\nSiebträger: " + es.d + "\nFarbe: " + es.f + "\nPreis: 39,90 € inkl. Versand\n\nName und Lieferadresse:\n"); };
   document.querySelectorAll("[data-es]").forEach(g => g.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; g.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false")); es[g.dataset.es] = b.dataset.v; esUpd(); }));

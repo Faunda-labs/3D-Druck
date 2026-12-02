@@ -1,6 +1,6 @@
 # 3D-Druck – Website & Projektdateien
 
-Website (Arbeitsname **Schichtwerk**) für unser 3D-Druck-Business.
+Website (Arbeitsname **Schichthaus**) für unser 3D-Druck-Business.
 
 - `docs/` – statische Website, veröffentlicht über GitHub Pages
   - `index.html` – Startseite (Produkt, Anleitung, Material, Über uns, FAQ)

@@ -134,6 +134,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
 .calc-out{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:4px;font-size:15px;color:var(--soft)}
 .calc-out strong{font-size:32px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
 .calc .btn{width:100%;margin-top:18px}
+.drop{display:grid;gap:4px;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:22px 14px;cursor:pointer;font-size:15px;color:var(--soft)}
+.drop strong{color:var(--ink);font-size:16px}
+.drop.over{border-color:var(--ink)}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .thumbs img{border-radius:12px;background:var(--paper);aspect-ratio:7/5;object-fit:cover;width:100%}
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:36px}
@@ -360,18 +364,27 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
           <h3>Eigene Datei drucken</h3>
           <p class="small" style="margin:0">Du hast eine STL- oder 3MF-Datei? Wir prüfen sie, drucken sie auf unserem Bambu-Lab-Drucker und schicken sie dir zu.</p>
           <div class="calc" style="margin-top:16px">
-            <div class="calc-grid">
-              <label>Material<select id="ds-m"><option value="0.09">PLA (Innenraum)</option><option value="0.10">PETG (robust)</option><option value="0.12">ASA (Hitze, UV, außen)</option></select></label>
-              <label>Gewicht laut Slicer (g)<input id="ds-g" type="number" inputmode="numeric" min="1" max="2000" value="50"></label>
-              <label>Druckzeit (Stunden)<input id="ds-h" type="number" inputmode="decimal" min="0.1" max="100" step="0.5" value="3"></label>
+            <label class="drop" for="ds-file" id="ds-drop"><strong>STL-Datei auswählen</strong><span id="ds-fname">oder hierher ziehen · bleibt auf deinem Gerät, bis du anfragst</span></label>
+            <input id="ds-file" type="file" accept=".stl" hidden>
+            <div class="calc-grid" style="margin-top:14px">
+              <label>Material<select id="ds-m"><option value="PLA">PLA (Innenraum)</option><option value="PETG">PETG (robust)</option><option value="ASA">ASA (Hitze, UV, außen)</option></select></label>
               <label>Stückzahl<input id="ds-n" type="number" inputmode="numeric" min="1" max="200" value="1"></label>
             </div>
-            <div class="calc-out" aria-live="polite"><span>Richtpreis</span><strong id="ds-preis">10,70 €</strong><span id="ds-info">inkl. Versand · verbindliches Angebot nach Prüfung der Datei</span></div>
-            <a class="btn" id="ds-send" href="#">Datei anfragen</a>
+            <p class="small" id="ds-err" role="alert" style="color:#9b3b2a;margin:12px 0 0" hidden></p>
+            <div class="calc-out" aria-live="polite"><span>Richtpreis</span><strong id="ds-preis">–</strong><span id="ds-info">Datei auswählen, dann siehst du Gewicht, Druckzeit und Preis</span></div>
+            <ul class="small" id="ds-warn" style="margin:10px 0 0;padding-left:18px"></ul>
+            <a class="btn" id="ds-send" href="#" aria-disabled="true">Verbindliches Angebot anfragen</a>
+            <details style="margin-top:14px"><summary class="small">STEP, 3MF oder Slicer-Werte?</summary>
+              <p class="small" style="margin:8px 0 0">Andere Formate schickst du uns per Mail, wir melden uns mit einem Angebot. Oder trage Gewicht und Zeit aus deinem Slicer ein:</p>
+              <div class="calc-grid" style="margin-top:10px">
+                <label>Gewicht (g)<input id="ds-g" type="number" inputmode="numeric" min="1" max="2000" placeholder="z. B. 50"></label>
+                <label>Druckzeit (h)<input id="ds-h" type="number" inputmode="decimal" min="0.1" max="100" step="0.5" placeholder="z. B. 3"></label>
+              </div>
+            </details>
           </div>
           <ul>
             <li>3,50 € Einrichtung + Material je Gramm + 0,90 € je Druckstunde, mindestens 9,90 €</li>
-            <li>Gewicht und Zeit zeigt dein Slicer; ohne Angabe schätzen wir für dich</li>
+            <li>Der Richtpreis ist eine Schätzung (Spanne etwa −20 % bis +35 %). Verbindlich ist das Angebot nach unserer Prüfung der Datei, vor dem Druck. Ohne deine Zusage wird nichts gedruckt und deine Datei gelöscht</li>
             <li>Nur Dateien, an denen du die Rechte hast, keine Waffen oder geschützten Figuren</li>
           </ul>
         </div>
@@ -380,7 +393,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
           <p class="small" style="margin:0">Ein Ersatzteil, ein Halter, eine Abdeckung, die es nirgends gibt: Du schickst Foto, Skizze und Maße, wir konstruieren das Teil in CAD.</p>
           <ol class="steps" style="margin-top:22px;gap:18px">
             <li><div><h3 style="font-size:17px">Foto, Skizze, Maße schicken</h3><p>Am besten mit Messschieber gemessen, dazu wofür das Teil gedacht ist.</p></div></li>
-            <li><div><h3 style="font-size:17px">Angebot und CAD-Vorschau</h3><p>Konstruktion ab 15 € plus Druck. Du siehst das Modell, bevor gedruckt wird.</p></div></li>
+            <li><div><h3 style="font-size:17px">Angebot und CAD-Vorschau</h3><p>Wir schätzen den Aufwand und nennen dir einen Festpreis, bevor wir anfangen. Du siehst das Modell, bevor gedruckt wird.</p></div></li>
             <li><div><h3 style="font-size:17px">Freigabe, Druck, Versand</h3><p>Nach deiner Freigabe drucken wir und schicken das Teil zu.</p></div></li>
           </ol>
           <a class="btn ghost" id="nm-send" href="#" style="width:100%;margin-top:22px">Teil nach Maß anfragen</a>
@@ -429,6 +442,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
   </div>
 </footer>
 
+<script src="quote.js"></script>
 <script>
 {
   const prices = {"1": 23.90, "2": 42.90, "3": 59.90};
@@ -468,13 +482,52 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
     document.getElementById("sb-preis").textContent = eur(preis);
     document.getElementById("sb-send").href = mailto("Anfrage Schubladeneinsatz", "Hallo,\n\nich möchte einen Schubladeneinsatz:\nInnenmaß: " + b + " × " + t + " mm (" + nx + " × " + ny + " Felder)\nBoxen 1×1: " + b1 + " · 2×1: " + b2 + " · 2×2: " + b4 + "\nFarbe: " + document.getElementById("sb-f").value + "\nRichtpreis: " + eur(preis) + "\n\nName und Lieferadresse:\n");
   };
+  const st = {est: null, geo: null, name: "", hash: ""};
+  const hh = h => h < 1 ? Math.round(h * 60) + " min" : (Math.round(h * 10) / 10).toString().replace(".", ",") + " h";
   const ds = () => {
-    const rate = parseFloat(document.getElementById("ds-m").value), g = v("ds-g"), h = v("ds-h"), n = Math.max(1, v("ds-n"));
-    const preis = Math.max(9.90, 3.50 + n * (g * rate + h * 0.90));
-    document.getElementById("ds-preis").textContent = eur(preis);
-    const mat = document.getElementById("ds-m").selectedOptions[0].text.split(" ")[0];
-    document.getElementById("ds-send").href = mailto("Druckanfrage eigene Datei", "Hallo,\n\nbitte druckt diese Datei (im Anhang):\nMaterial: " + mat + "\nGewicht: " + g + " g · Druckzeit: " + h + " h · Stückzahl: " + n + "\nRichtpreis: " + eur(preis) + "\nFarbe:\n\nName und Lieferadresse:\n");
+    const mat = document.getElementById("ds-m").value, n = Math.max(1, Math.floor(v("ds-n")));
+    const out = document.getElementById("ds-preis"), info = document.getElementById("ds-info"), send = document.getElementById("ds-send"), warn = document.getElementById("ds-warn");
+    warn.innerHTML = "";
+    let g = null, h = null, preis = null, note = "";
+    if (st.geo) {
+      const e = window.SchichtQuote.estimate(st.geo, {mat: mat, count: n});
+      st.est = e; g = e.grams; h = e.hours; preis = e.price;
+      note = "ca. " + Math.round(g) + " g · " + hh(h) + " je Stück · Spanne " + eur(e.low) + " bis " + eur(e.high) + " · inkl. Versand";
+      e.warn.forEach(w => { const li = document.createElement("li"); li.textContent = w; warn.appendChild(li); });
+    } else if (v("ds-g") > 0 && v("ds-h") > 0) {
+      const rate = window.SchichtQuote.MATS[mat].rate; g = v("ds-g"); h = v("ds-h");
+      preis = Math.max(9.90, 3.50 + n * (g * rate + h * 0.90));
+      note = g + " g · " + h + " h je Stück (deine Angabe) · inkl. Versand";
+    }
+    if (preis === null) { out.textContent = "–"; info.textContent = "Datei auswählen, dann siehst du Gewicht, Druckzeit und Preis"; send.setAttribute("aria-disabled", "true"); send.href = "#"; return; }
+    out.textContent = eur(preis); info.textContent = note; send.removeAttribute("aria-disabled");
+    const gm = st.geo ? "\nDatei: " + st.name + "\nSHA-256: " + st.hash + "\nMaße: " + st.geo.size.map(x => Math.round(x * 10) / 10).join(" × ") + " mm · Volumen: " + Math.round(st.geo.vol / 100) / 10 + " cm³ · Flächen: " + st.geo.n : "";
+    send.href = mailto("Angebotsanfrage Druck eigene Datei", "Hallo,\n\nbitte macht mir ein verbindliches Angebot für diese Datei (STL im Anhang, bitte anhängen!):" + gm + "\nMaterial: " + mat + " · Stückzahl: " + n + "\nGeschätzt: " + Math.round(g) + " g · " + hh(h) + " · Richtpreis " + eur(preis) + "\nFarbe:\n\nName und Lieferadresse:\n");
   };
+  const showErr = m => { const e = document.getElementById("ds-err"); e.textContent = m || ""; e.hidden = !m; };
+  const loadFile = async f => {
+    showErr(""); st.geo = null;
+    if (!f) return ds();
+    if (!/\.stl$/i.test(f.name)) { showErr("Bitte eine STL-Datei wählen. Andere Formate schickst du uns per Mail."); return ds(); }
+    if (f.size > 120 * 1024 * 1024) { showErr("Die Datei ist größer als 120 MB. Schick sie uns bitte per Mail."); return ds(); }
+    document.getElementById("ds-fname").textContent = f.name + " · wird gelesen …";
+    try {
+      const buf = await f.arrayBuffer();
+      st.geo = window.SchichtQuote.measure(window.SchichtQuote.parseSTL(buf));
+      st.name = f.name.replace(/[^\w.\- äöüÄÖÜß]/g, "_").slice(0, 80);
+      try { const d = await crypto.subtle.digest("SHA-256", buf); st.hash = Array.from(new Uint8Array(d)).map(b => b.toString(16).padStart(2, "0")).join(""); } catch (_) { st.hash = "nicht verfügbar"; }
+      document.getElementById("ds-fname").textContent = st.name + " · gelesen";
+    } catch (err) {
+      document.getElementById("ds-fname").textContent = "oder hierher ziehen · bleibt auf deinem Gerät, bis du anfragst";
+      showErr("Die Datei konnte nicht gelesen werden: " + err.message + ". Schick sie uns gern per Mail.");
+    }
+    ds();
+  };
+  const dz = document.getElementById("ds-drop"), fi = document.getElementById("ds-file");
+  fi.addEventListener("change", () => loadFile(fi.files[0]));
+  ["dragover", "dragenter"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("over"); }));
+  dz.addEventListener("drop", e => loadFile(e.dataTransfer.files[0]));
   document.getElementById("nm-send").href = mailto("Anfrage Anfertigung nach Maß", "Hallo,\n\nich brauche ein Teil nach Maß.\nWofür: \nMaße (mm): \nMaterial/Farbe (falls bekannt): \nStückzahl: \n\nFotos und Skizze hänge ich an.\n");
   const es = {d: "54 mm", f: "Schwarz"};
   const esUpd = () => { document.getElementById("es-send").href = mailto("Anfrage Espresso-Station", "Hallo,\n\nich möchte eine Espresso-Station:\nSiebträger: " + es.d + "\nFarbe: " + es.f + "\nPreis: 39,90 € inkl. Versand\n\nName und Lieferadresse:\n"); };

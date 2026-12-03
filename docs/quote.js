@@ -77,7 +77,7 @@
     if (!(vol > 0)) throw new Error("Das Modell hat kein Volumen (Datei nicht geschlossen?)");
     if (g.n < 4) throw new Error("Zu wenige Flächen");
     const maxS = Math.max(size[0], size[1]);
-    if (maxS > BED || size[2] > BED) warn.push("Das Teil ist größer als unser Bauraum (256 mm) und müsste geteilt werden.");
+    if (maxS > BED || size[2] > BED) warn.push("Das Teil ist größer als unser Bauraum (256 mm). Wir teilen es in Einzelteile, wenn sich die Teile fest verbinden lassen (Zapfen, Steckverbindung oder Klebefläche), oder liefern es als Einzelteile. Der Aufwand kommt zum Preis dazu, das Angebot nennt ihn vor dem Druck.");
     if (maxS < 3 && size[2] < 3) warn.push("Das Teil ist sehr klein. Prüfe, ob die Datei in Millimetern ist.");
     if (maxS > 1000) warn.push("Das Teil ist riesig. Prüfe, ob die Datei in Millimetern ist.");
     // Wände, Boden, Deckel ≈ 1,6 mm Haut, Rest 15 % Füllung

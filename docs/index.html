@@ -319,38 +319,53 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
   <section class="band how" id="espresso">
     <div class="wrap prod">
       <div>
-        <div class="shot"><img src="img/espresso.jpg" alt="Schwarze Espresso-Station auf einer Holzarbeitsplatte mit Siebträger, Tamper, WDT-Werkzeug und Pinsel, daneben eine Espressotasse" loading="lazy"><span class="ai br" role="note"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#9a6a33" d="M6 0c.4 2.9 2.1 4.6 6 6-3.9 1.4-5.6 3.1-6 6-.4-2.9-2.1-4.6-6-6 3.9-1.4 5.6-3.1 6-6z"/></svg>KI-Visualisierung</span></div>
-        <div class="thumbs">
-          <img src="img/cad/espresso_iso.png" alt="CAD-Modell der Espresso-Station: Siebträger-Turm, Tamper-Mulde und Werkzeug-Köcher auf einer Grundplatte" loading="lazy">
-          <div class="card" style="padding:18px"><b>220 × 110 mm</b><p class="small" style="margin:6px 0 0">Alles an einem Platz: Siebträger zum Tampen, Tamper, WDT-Werkzeug und Pinsel.</p></div>
-        </div>
-        <p class="small caption">Oben: KI-Visualisierung auf Basis unseres CAD-Modells. Unten links: Ansicht direkt aus dem CAD-Modell.</p>
+        <div class="shot"><img id="es-img" src="img/cad/espresso_dedica_iso.png" alt="CAD-Modell der Espresso-Station für De'Longhi Dedica: Turm für den Siebträger, Sieb-Ablage, Tamper-Mulde und Köcher für Pinsel und Werkzeug" loading="lazy"></div>
+        <p class="small caption">Ansicht direkt aus dem CAD-Modell.</p>
       </div>
       <div class="buy">
         <p class="eyebrow">Für Siebträger-Fans</p>
         <h2>Espresso-Station für deinen Siebträger</h2>
-        <p class="lead">Der Siebträger sitzt beim Tampen gerade in der Aufnahme, der Griff zeigt durch den Schlitz nach vorne. Daneben haben Tamper, Nadelwerkzeug und Pinsel ihren festen Platz.</p>
-        <div class="price"><strong id="es-price">39,90 €</strong><span class="small">inkl. Versand</span></div>
+        <p class="lead">Der Siebträger hängt mit seinen Ohren im Turm, steht gerade zum Tampen und der Griff liegt seitlich über der Platte. Daneben haben Sieb, Tamper, Nadelwerkzeug und Pinsel ihren festen Platz.</p>
+        <div class="price"><strong id="es-price">Festpreis auf Anfrage</strong><span class="small">inkl. Versand, vor dem Druck</span></div>
         <div class="opt">
-          <div class="opt-label" id="l-es-d">Siebträger-Durchmesser</div>
-          <div class="chips" role="group" aria-labelledby="l-es-d" data-es="d">
-            <button class="chip" type="button" aria-pressed="true" data-v="54 mm">54 mm (z. B. Sage)</button>
-            <button class="chip" type="button" aria-pressed="false" data-v="58 mm">58 mm (Standard, E61)</button>
+          <div class="opt-label" id="l-es-m">Maschine</div>
+          <div class="chips" role="group" aria-labelledby="l-es-m" data-es="m">
+            <button class="chip" type="button" aria-pressed="true" data-v="De'Longhi Dedica">De'Longhi Dedica</button>
+            <button class="chip" type="button" aria-pressed="false" data-v="Andere (Ring-Version)">Andere Maschine</button>
           </div>
+          <p class="small" id="es-hint" style="margin:8px 0 0">Passend für Dedica EC680, EC685, EC785, EC885, EC890 und SMEG ECF01.</p>
+        </div>
+        <div class="opt" id="es-ringopt" hidden>
+          <label class="opt-label" for="es-k">Kopf-Durchmesser deines Siebträgers (ohne Ohren)</label>
+          <select id="es-k">
+            <option value="weiß ich nicht">Weiß ich nicht, ich nenne das Modell</option>
+            <option>62 mm</option><option>64 mm</option><option>66 mm</option><option>68 mm</option><option>70 mm</option><option>72 mm</option><option>74 mm</option>
+          </select>
+          <p class="small" style="margin:8px 0 0">Der Ring wird im Turm eingedreht und rastet ein. Andere Maschine später? Dann reicht ein neuer Ring.</p>
         </div>
         <div class="opt">
           <div class="opt-label" id="l-es-f">Farbe</div>
           <div class="chips" role="group" aria-labelledby="l-es-f" data-es="f">
-            <button class="chip" type="button" aria-pressed="true" data-v="Schwarz"><span class="dot" style="background:#1e1e1d"></span>Schwarz</button>
+            <button class="chip" type="button" aria-pressed="true" data-v="Schwarz matt"><span class="dot" style="background:#1e1e1d"></span>Schwarz matt</button>
             <button class="chip" type="button" aria-pressed="false" data-v="Weiß"><span class="dot" style="background:#f2f1ed"></span>Weiß</button>
           </div>
         </div>
         <a class="btn" id="es-send" href="#">Espresso-Station anfragen</a>
-        <ul class="trust">
-          <li>Aus PETG, unempfindlich gegen Kaffeefett und Reinigungsmittel</li>
-          <li>Anderer Durchmesser oder eigene Werkzeuge? Wir passen die Station an</li>
-          <li>Siebträger, Tamper und Werkzeug nicht enthalten</li>
-        </ul>
+        <details style="margin-top:14px"><summary class="small">Datenblatt</summary>
+          <table class="small" style="margin-top:8px;border-collapse:collapse;width:100%">
+            <tr><td style="padding:3px 8px 3px 0">Größe</td><td>Dedica: 22 × 16 × 8,7 cm · Ring-Version: 23 × 18 × 9,6 cm</td></tr>
+            <tr><td style="padding:3px 8px 3px 0">Material</td><td>ASA, matt. Ein warmer Siebträger verformt es nicht</td></tr>
+            <tr><td style="padding:3px 8px 3px 0">Siebträger</td><td>Dedica: fest eingepasst · Ring-Version: Ringe für Kopf 62 bis 74 mm (51, 54 und 58 mm Siebträger)</td></tr>
+            <tr><td style="padding:3px 8px 3px 0">Tamper</td><td>Dedica: 51 mm · Ring-Version: 51, 53 und 58 mm</td></tr>
+            <tr><td style="padding:3px 8px 3px 0">Sieb-Ablage</td><td>für das zweite Sieb</td></tr>
+            <tr><td style="padding:3px 8px 3px 0">Köcher</td><td>Pinsel mit Griff 12 bis 24 mm, 2 Plätze für Nadel und Löffel</td></tr>
+            <tr><td style="padding:3px 8px 3px 0">Unterseite</td><td>4 Gummifüße, rutschfest und schonend für Holz</td></tr>
+            <tr><td style="padding:3px 8px 3px 0">Nicht enthalten</td><td>Siebträger, Tamper, Werkzeug</td></tr>
+          </table>
+        </details>
+        <details style="margin-top:8px"><summary class="small">So misst du deinen Siebträger</summary>
+          <p class="small" style="margin:8px 0 0">Lineal oder Messschieber quer über den runden Kopf legen, an der dicksten Stelle unterhalb der Ohren messen. Die Ohren zählen nicht mit. Unsicher? Nenn uns einfach die Maschine.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -440,7 +455,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
         <details><summary>Passt der Schubladeneinsatz in jede Schublade?</summary><p>In fast jede ab etwa 6 × 6 cm Innenmaß. Wir rechnen aus deinem Innenmaß die größtmögliche Zahl an 42-mm-Feldern, ringsum bleibt etwas Luft. Große Schubladen bekommen mehrere Kacheln, die nebeneinander eingelegt werden.</p></details>
         <details><summary>Welche Dateien kann ich zum Drucken schicken?</summary><p>STL, 3MF oder STEP. Die Teile dürfen bis 25 × 25 × 25 cm groß sein, größere teilen wir auf. Wir prüfen jede Datei vor dem Druck und melden uns, wenn etwas nicht druckbar ist.</p></details>
         <details><summary>Kann ich Anfertigungen nach Maß zurückgeben?</summary><p>Teile, die nach deinen Maßen oder Dateien gefertigt werden, sind vom Widerrufsrecht ausgenommen. Deshalb bekommst du vor dem Druck eine CAD-Vorschau zur Freigabe.</p></details>
-        <details><summary>Passt die Espresso-Station zu meiner Maschine?</summary><p>Es kommt auf den Durchmesser deines Siebträgers an: 54 mm haben zum Beispiel viele Sage-Maschinen, 58 mm die meisten klassischen Siebträgermaschinen. Bei anderen Maßen schick uns den Durchmesser, wir passen die Aufnahme an.</p></details>
+        <details><summary>Passt die Espresso-Station zu meiner Maschine?</summary><p>Für die De'Longhi Dedica gibt es eine fest eingepasste Version. Für alle anderen Maschinen nimmst du die Ring-Version: Du misst den runden Kopf deines Siebträgers ohne die Ohren und wählst den passenden Ring. Er wird im Turm eingedreht und rastet ein. Unsicher? Nenn uns einfach das Modell deiner Maschine.</p></details>
         <details><summary>Ist das Brett dabei?</summary><p>Nein, nur die Halter. So kannst du Holz und Länge frei wählen, passend zu deinem Heizkörper.</p></details>
         <details><summary>Wie bestelle ich?</summary><p>Bestellungen laufen über unseren Etsy-Shop. Dort zahlst du sicher und bekommst eine Versandbestätigung.</p></details>
       </div>
@@ -549,9 +564,17 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
   };
   ["nm-was","nm-wo","nm-mass","nm-last","nm-umg","nm-f","nm-n"].forEach(id => document.getElementById(id).addEventListener("input", nm));
   nm();
-  const es = {d: "54 mm", f: "Schwarz"};
-  const esUpd = () => { document.getElementById("es-send").href = mailto("Anfrage Espresso-Station", "Hallo,\n\nich möchte eine Espresso-Station:\nSiebträger: " + es.d + "\nFarbe: " + es.f + "\nPreis: 39,90 € inkl. Versand\n\nName und Lieferadresse:\n"); };
+  const es = {m: "De'Longhi Dedica", f: "Schwarz matt"};
+  const esUpd = () => {
+    const ring = es.m !== "De'Longhi Dedica";
+    document.getElementById("es-ringopt").hidden = !ring;
+    document.getElementById("es-hint").textContent = ring ? "Für Sage/Breville, E61 (z. B. ECM, Rocket, Lelit), Rancilio, Gaggia und andere: Ring passend zum Kopf-Durchmesser." : "Passend für Dedica EC680, EC685, EC785, EC885, EC890 und SMEG ECF01.";
+    const img = document.getElementById("es-img"); img.src = ring ? "img/cad/espresso_ring_iso.png" : "img/cad/espresso_dedica_iso.png";
+    const k = document.getElementById("es-k").value;
+    document.getElementById("es-send").href = mailto("Anfrage Espresso-Station", "Hallo,\n\nich möchte eine Espresso-Station:\nMaschine: " + es.m + (ring ? "\nKopf-Durchmesser: " + k + "\nModell meiner Maschine: " : "\nModell (z. B. EC685): ") + "\nFarbe: " + es.f + "\n\nBitte schickt mir den Festpreis inkl. Versand.\n\nName und Lieferadresse:\n");
+  };
   document.querySelectorAll("[data-es]").forEach(g => g.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; g.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false")); es[g.dataset.es] = b.dataset.v; esUpd(); }));
+  document.getElementById("es-k").addEventListener("change", esUpd);
   esUpd();
   ["sb-b","sb-t","sb-b1","sb-b2","sb-b4","sb-f"].forEach(id => document.getElementById(id).addEventListener("input", sb));
   ["ds-m","ds-g","ds-h","ds-n"].forEach(id => document.getElementById(id).addEventListener("input", ds));

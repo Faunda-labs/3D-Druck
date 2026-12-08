@@ -290,7 +290,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
       <div class="buy">
         <p class="eyebrow">Neu · nach Maß</p>
         <h2>Schubladeneinsatz, passend für deine Schublade</h2>
-        <p class="lead">Du gibst das Innenmaß deiner Schublade an, wir drucken das Raster genau passend dazu, in Kacheln, die du einfach einlegst. Darauf steckst du Boxen in der Größe, die du brauchst.</p>
+        <p class="lead">Du gibst das Innenmaß deiner Schublade an, wir drucken das Raster genau passend dazu. Große Schubladen bekommen mehrere Kacheln, die du von oben zusammensteckst. Darauf steckst du Boxen in der Größe, die du brauchst.</p>
         <div class="calc" id="sb-calc">
           <div class="calc-grid">
             <label>Innenbreite (mm)<input id="sb-b" type="number" inputmode="numeric" min="60" max="1200" value="330"></label>
@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
         <p class="eyebrow">Für Siebträger-Fans</p>
         <h2>Espresso-Station für deinen Siebträger</h2>
         <p class="lead">Der Siebträger hängt mit seinen Ohren im Turm, steht gerade zum Tampen und der Griff liegt seitlich über der Platte. Daneben haben Sieb, Tamper, Nadelwerkzeug und Pinsel ihren festen Platz.</p>
-        <div class="price"><strong id="es-price">Festpreis auf Anfrage</strong><span class="small">inkl. Versand, vor dem Druck</span></div>
+        <div class="price"><strong id="es-price">39,90 €</strong><span class="small">inkl. Versand</span></div>
         <div class="opt">
           <div class="opt-label" id="l-es-m">Maschine</div>
           <div class="chips" role="group" aria-labelledby="l-es-m" data-es="m">
@@ -452,7 +452,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
         <details><summary>Wo setze ich die Halter hin?</summary><p>Am besten jeweils etwa 10 bis 15 cm von den Enden des Bretts entfernt, nicht direkt über einer Wandkonsole des Heizkörpers. Bei langen Brettern ab etwa 90 cm empfehlen wir drei Halter.</p></details>
         <details><summary>Wie tief darf das Brett sein?</summary><p>Das Brett sollte nur wenig über die Vorderkante des Heizkörpers ragen, damit nichts nach vorne kippt: Typ 11 bis 6 cm, Typ 21 bis 7 cm, Typ 22 bis 10 cm, Typ 33 bis 17 cm Tiefe. Leg das Brett hinten an den Anschlag und stell Schweres eher nach hinten.</p></details>
         <details><summary>Wofür ist die kleine Kante hinten?</summary><p>Der Anschlag hält das Brett an seinem Platz, damit es nicht zur Wand rutscht. So bleibt hinten ein Spalt für die warme Luft, und das Brett steht immer genau über dem Heizkörper. Hinter einem Brett ab 10 mm Stärke ist die Kante nicht zu sehen.</p></details>
-        <details><summary>Passt der Schubladeneinsatz in jede Schublade?</summary><p>In fast jede ab etwa 6 × 6 cm Innenmaß. Wir rechnen aus deinem Innenmaß die größtmögliche Zahl an 42-mm-Feldern, ringsum bleibt etwas Luft. Große Schubladen bekommen mehrere Kacheln, die nebeneinander eingelegt werden.</p></details>
+        <details><summary>Passt der Schubladeneinsatz in jede Schublade?</summary><p>In fast jede ab etwa 6 × 6 cm Innenmaß. Wir rechnen aus deinem Innenmaß die größtmögliche Zahl an 42-mm-Feldern, ringsum bleibt etwas Luft. Große Schubladen bekommen mehrere Kacheln. Sie werden unten mit Steckzungen verbunden, damit nichts verrutscht. Die Gesamtgröße bleibt genau so, wie wir sie aus deinem Innenmaß berechnet haben, und die Boxen passen auch über die Nähte.</p></details>
         <details><summary>Welche Dateien kann ich zum Drucken schicken?</summary><p>STL, 3MF oder STEP. Die Teile dürfen bis 25 × 25 × 25 cm groß sein, größere teilen wir auf. Wir prüfen jede Datei vor dem Druck und melden uns, wenn etwas nicht druckbar ist.</p></details>
         <details><summary>Kann ich Anfertigungen nach Maß zurückgeben?</summary><p>Teile, die nach deinen Maßen oder Dateien gefertigt werden, sind vom Widerrufsrecht ausgenommen. Deshalb bekommst du vor dem Druck eine CAD-Vorschau zur Freigabe.</p></details>
         <details><summary>Passt die Espresso-Station zu meiner Maschine?</summary><p>Für die De'Longhi Dedica gibt es eine fest eingepasste Version. Für alle anderen Maschinen nimmst du die Ring-Version: Du misst den runden Kopf deines Siebträgers ohne die Ohren und wählst den passenden Ring. Er wird im Turm eingedreht und rastet ein. Unsicher? Nenn uns einfach das Modell deiner Maschine.</p></details>
@@ -571,7 +571,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:14.5px;col
     document.getElementById("es-hint").textContent = ring ? "Für Sage/Breville, E61 (z. B. ECM, Rocket, Lelit), Rancilio, Gaggia und andere: Ring passend zum Kopf-Durchmesser." : "Passend für Dedica EC680, EC685, EC785, EC885, EC890 und SMEG ECF01.";
     const img = document.getElementById("es-img"); img.src = ring ? "img/cad/espresso_ring_iso.png" : "img/cad/espresso_dedica_iso.png";
     const k = document.getElementById("es-k").value;
-    document.getElementById("es-send").href = mailto("Anfrage Espresso-Station", "Hallo,\n\nich möchte eine Espresso-Station:\nMaschine: " + es.m + (ring ? "\nKopf-Durchmesser: " + k + "\nModell meiner Maschine: " : "\nModell (z. B. EC685): ") + "\nFarbe: " + es.f + "\n\nBitte schickt mir den Festpreis inkl. Versand.\n\nName und Lieferadresse:\n");
+    const preis = ring ? "44,90 €" : "39,90 €"; document.getElementById("es-price").textContent = preis;
+    document.getElementById("es-send").href = mailto("Anfrage Espresso-Station", "Hallo,\n\nich möchte eine Espresso-Station:\nMaschine: " + es.m + (ring ? "\nKopf-Durchmesser: " + k + "\nModell meiner Maschine: " : "\nModell (z. B. EC685): ") + "\nFarbe: " + es.f + "\nPreis: " + preis + " inkl. Versand\n\nName und Lieferadresse:\n");
   };
   document.querySelectorAll("[data-es]").forEach(g => g.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; g.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false")); es[g.dataset.es] = b.dataset.v; esUpd(); }));
   document.getElementById("es-k").addEventListener("change", esUpd);

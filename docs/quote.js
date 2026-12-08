@@ -5,9 +5,9 @@
   "use strict";
 
   const MATS = {
-    PLA:  { rate: 0.09, dens: 1.24, flow: 9 },
-    PETG: { rate: 0.10, dens: 1.27, flow: 7 },
-    ASA:  { rate: 0.12, dens: 1.07, flow: 7 }
+    PLA:  { rate: 0.09, dens: 1.24, flow: 16 },   // flow = mittlerer Durchsatz mm³/s (P2S), kalibriert 08.12.2026
+    PETG: { rate: 0.10, dens: 1.27, flow: 13.5 }, // mit Bambu-Studio-Slice (PETG 258 g / 5,0 h)
+    ASA:  { rate: 0.12, dens: 1.07, flow: 13 }
   };
   const BED = 256;            // mm Bauraum je Achse (Bambu Lab P2S)
   const LAYER = 0.2;          // mm
@@ -61,7 +61,7 @@
       const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
       const len = Math.sqrt(nx * nx + ny * ny + nz * nz), a = len / 2;
       area += a;
-      if (len > 0 && nz / len < -0.7) { // nach unten zeigende Fläche
+      if (len > 0 && nz / len < -0.75) { // nach unten zeigende Fläche (45° zählt nicht)
         ovArea += a;
         ovH += a * ((az + bz + cz) / 3);
       }
@@ -80,8 +80,8 @@
     if (maxS > BED || size[2] > BED) warn.push("Das Teil ist größer als unser Bauraum (256 mm). Wir teilen es in Einzelteile, wenn sich die Teile fest verbinden lassen (Zapfen, Steckverbindung oder Klebefläche), oder liefern es als Einzelteile. Der Aufwand kommt zum Preis dazu, das Angebot nennt ihn vor dem Druck.");
     if (maxS < 3 && size[2] < 3) warn.push("Das Teil ist sehr klein. Prüfe, ob die Datei in Millimetern ist.");
     if (maxS > 1000) warn.push("Das Teil ist riesig. Prüfe, ob die Datei in Millimetern ist.");
-    // Wände, Boden, Deckel ≈ 1,6 mm Haut, Rest 15 % Füllung
-    const shell = Math.min(vol, g.area * 1.6);
+    // Wände, Boden, Deckel ≈ 0,8 mm Haut (Bambu-Standard 2 Wände), Rest 15 % Füllung – kalibriert 08.12.2026
+    const shell = Math.min(vol, g.area * 0.8);
     const inner = vol - shell;
     let ext = shell + 0.15 * inner;
     // Stützen grob: Fläche nach unten über dem Druckbett

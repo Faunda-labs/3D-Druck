@@ -5,9 +5,9 @@
   "use strict";
 
   const MATS = {
-    PLA:  { rate: 0.09, dens: 1.24, flow: 16 },   // flow = mittlerer Durchsatz mm³/s (P2S), kalibriert 08.12.2026
-    PETG: { rate: 0.10, dens: 1.27, flow: 13.5 }, // mit Bambu-Studio-Slice (PETG 258 g / 5,0 h)
-    ASA:  { rate: 0.12, dens: 1.07, flow: 13 }
+    PLA:  { rate: 0.09, dens: 1.24, flow: 13.8 }, // flow = mittlerer Durchsatz mm³/s (P2S), kalibriert 08.12.2026 mit Bambu-Studio-Slices:
+    PETG: { rate: 0.10, dens: 1.27, flow: 10.3 }, // Espresso-Station PLA 258 g / 5,0 h, PETG 252 g / 6,4 h
+    ASA:  { rate: 0.12, dens: 1.07, flow: 10.3 }
   };
   const BED = 256;            // mm Bauraum je Achse (Bambu Lab P2S)
   const LAYER = 0.2;          // mm
